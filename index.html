@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ảnh động vật</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f4f4;
+        }
+
+        h1{
+            color: #333;
+        }
+
+        #image{
+            width: 600px;
+            height: 350px;
+            margin: 20px auto;
+            border: 3px solid #333;
+            background-color: #ccc;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            color: #000;
+        }
+
+        img{
+            width: 180px;
+            height: 120px;
+            margin: 10px;
+            border: 2px solid #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        img:hover{
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ảnh động vật</h1>
+
+    <div id="image">
+        Di chuột qua một hình ảnh bên dưới để hiển thị ở đây.
+    </div>
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKvtQIWtFZ_z8DcWwk1hxxuaBfjOyMtHcgZOq-zwesuw&s=10" alt="chó"
+        onmouseover="upDate(this)"
+        onmouseout="unDo()">
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbjILOIQ6Nxe84VZp9vLPtRHKgZg7mQbSNuV-6dN4d5A&s=10" alt="mèo"
+        onmouseover="upDate(this)"
+        onmouseout="unDo()">
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZcpQpFqQtbb_26QkvxGXzc1zE2Tfim1iviFkDlI659g&s=10" alt="khỉ"
+        onmouseover="upDate(this)"
+        onmouseout="unDo()">
+
+    <script>
+        function upDate(previewPic){
+
+            console.log(previewPic.alt);
+            console.log(previewPic.src);
+
+            document.getElementById("image").innerHTML = previewPic.alt;
+
+            document.getElementById("image").style.backgroundImage =
+                "url('" + previewPic.src + "')";
+        }
+
+        function unDo(){
+
+            document.getElementById("image").style.backgroundImage = "url('')";
+
+            document.getElementById("image").innerHTML =
+                "Di chuột qua một hình ảnh bên dưới để hiển thị ở đây.";
+        }
+    </script>
+
+</body>
+</html>
